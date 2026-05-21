@@ -1,0 +1,168 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aurora Trade - Sistema de Pagamentos</title>
+    <link rel="stylesheet" href="{% static 'core/painel.css' %}" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">Aurora Trade</span>
+          <h1>Mesa de vendas e precos</h1>
+        </div>
+        <div class="topbar-actions">
+          <span id="status" class="status">Carregando dados</span>
+          <button id="seedScenario" class="button primary" type="button">Nova operacao</button>
+          <button id="refreshData" class="button ghost" type="button">Atualizar</button>
+        </div>
+      </header>
+
+      <section class="metrics-grid">
+        <article class="metric">
+          <span>Clientes ativos</span>
+          <strong id="metricClientes">0</strong>
+        </article>
+        <article class="metric">
+          <span>Produtos</span>
+          <strong id="metricProdutos">0</strong>
+        </article>
+        <article class="metric">
+          <span>Receita registrada</span>
+          <strong id="metricReceita">R$ 0,00</strong>
+        </article>
+        <article class="metric">
+          <span>Alertas de preco</span>
+          <strong id="metricNotificacoes">0</strong>
+        </article>
+      </section>
+
+      <section class="workspace-grid">
+        <section class="panel">
+          <header class="panel-header"><h2>Operacao comercial</h2></header>
+          <form id="saleForm" class="form-grid">
+            <label>
+              Cliente
+              <select id="saleCliente" required></select>
+            </label>
+            <label>
+              Produto
+              <select id="saleProduto" required></select>
+            </label>
+            <label>
+              Condicao
+              <select id="saleCondicao" required></select>
+            </label>
+            <label>
+              Data
+              <input id="saleData" type="date" required />
+            </label>
+            <label>
+              Quantidade
+              <input id="saleQuantidade" value="1.00" required />
+            </label>
+            <label>
+              Preco vendido
+              <input id="salePreco" value="3500.00" required />
+            </label>
+            <button class="button primary span-2" type="submit">Registrar venda</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <header class="panel-header"><h2>Reajuste de preco</h2></header>
+          <form id="priceForm" class="price-drop">
+            <div class="selected-account">
+              <strong id="selectedCliente">Cliente</strong>
+              <span id="selectedProduto">Produto</span>
+            </div>
+            <label>
+              Novo preco vigente
+              <input id="newPrice" value="3000.00" required />
+            </label>
+            <button class="button danger" type="submit">Aplicar reducao</button>
+          </form>
+          <div id="priceList" class="mini-list"></div>
+        </section>
+
+        <section class="panel">
+          <header class="panel-header"><h2>Clientes</h2></header>
+          <form id="clientForm" class="stack-form">
+            <input id="clientCnpj" placeholder="CNPJ com 14 numeros" required />
+            <input id="clientName" placeholder="Razao social" required />
+            <input id="clientEmail" placeholder="Email comercial" />
+            <button class="button ghost" type="submit">Salvar cliente</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <header class="panel-header"><h2>Produtos</h2></header>
+          <form id="productForm" class="stack-form">
+            <input id="productSku" placeholder="SKU" required />
+            <input id="productDescription" placeholder="Descricao do item" required />
+            <button class="button ghost" type="submit">Salvar produto</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <header class="panel-header"><h2>Condições</h2></header>
+          <form id="conditionForm" class="stack-form">
+            <input id="conditionDescription" placeholder="Descricao comercial" required />
+            <input id="conditionDays" type="number" min="1" placeholder="Prazo em dias" required />
+            <button class="button ghost" type="submit">Salvar condição</button>
+          </form>
+        </section>
+      </section>
+
+      <section class="bottom-grid">
+        <section class="panel">
+          <header class="panel-header"><h2>Vendas recentes</h2></header>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cliente</th>
+                  <th>Condicao</th>
+                  <th>Data</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="salesTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <header class="panel-header"><h2>Notificacoes</h2></header>
+          <div id="notificationList" class="notification-list"></div>
+        </section>
+
+        <section class="panel">
+          <header class="panel-header"><h2>Relatorio do cliente</h2></header>
+          <button id="reportButton" class="button ghost full" type="button">Gerar relatorio</button>
+          <div id="reportContent" class="report"></div>
+        </section>
+
+        <section class="panel">
+          <header class="panel-header"><h2>Historico de precos</h2></header>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Anterior</th>
+                  <th>Novo</th>
+                  <th>Alterado em</th>
+                </tr>
+              </thead>
+              <tbody id="historyTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="{% static 'core/painel.js' %}"></script>
+  </body>
+</html>
